@@ -3,9 +3,11 @@ import { supabase } from "../lib/supabaseClient";
 
 type NavbarProps = {
   session: Session | null;
+  onBack: () => void
+
 };
 
-function Navbar({ session }: NavbarProps) {
+function Navbar({ session, onBack }: NavbarProps) {
   const handleSignOut = async () => {
     await supabase.auth.signOut();
   };
@@ -13,9 +15,9 @@ function Navbar({ session }: NavbarProps) {
   return (
     <div className="navbar bg-base-100 shadow-sm">
       <div className="flex-1">
-        <span className="btn btn-ghost normal-case text-xl">
-          ThunderCards
-        </span>
+        <button className="btn btn-ghost normal-case text-xl" onClick={onBack}>
+          ThunderCards Lite
+        </button>
       </div>
       <div className="flex-none gap-2">
         {session && (

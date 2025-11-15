@@ -1,5 +1,7 @@
 import { useState } from "react";
 import type { Card, Deck } from "../App";
+import thunderImage from '../assets/thunder.jpeg'; // Adjust path as needed
+
 
 type StudyModeProps = {
   deck: Deck;
@@ -108,12 +110,13 @@ function StudyMode({
               <span className="font-semibold">Answered:</span> {answered}
             </p>
             <p className="text-success">
-              <span className="font-semibold">Got it:</span> {gotItCount}
+              <span className="font-semibold">Correct:</span> {gotItCount}
             </p>
             <p className="text-error">
-              <span className="font-semibold">Didn&apos;t get it:</span>{' '}
+              <span className="font-semibold">Wrong:</span>{' '}
               {missedCount}
             </p>
+             <img src={thunderImage} alt="logo"  width={200}/>
           </div>
         </div>
 
@@ -151,11 +154,10 @@ function StudyMode({
       {/* Progress + stats */}
       <div className="flex items-center justify-between mb-3 text-xs opacity-80">
         <span>
-          Got it: <span className="text-success font-semibold">{gotItCount}</span>
+          Correct: <span className="text-success font-semibold">{gotItCount}</span>
         </span>
         <span>
-          Didn&apos;t get it:{' '}
-          <span className="text-error font-semibold">{missedCount}</span>
+          Wrong: <span className="text-error font-semibold">{missedCount}</span>
         </span>
       </div>
 
@@ -214,14 +216,14 @@ function StudyMode({
             onClick={() => handleResult(false)}
             disabled={!showBack}
           >
-            Didn&apos;t get it
+            I'm so dumb!
           </button>
           <button
             className="btn btn-success btn-sm flex-1"
             onClick={() => handleResult(true)}
             disabled={!showBack}
           >
-            Got it
+            I'm so smart!
           </button>
         </div>
       </div>

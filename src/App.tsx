@@ -44,15 +44,15 @@ function App() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-base-200">
+      <div className="min-h-screen flex items-center justify-center bg-base-200" data-theme="light">
         <span className="loading loading-spinner loading-lg" />
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-base-200">
-      <Navbar session={session} />
+    <div className="min-h-screen bg-base-200" data-them="light">
+      <Navbar session={session} onBack={() => setSelectedDeck(null)}/>
 
       {!session ? (
         <AuthCard />

@@ -67,14 +67,14 @@ function Dashboard({
         <div className="card-body">
           <form className="grid gap-2" onSubmit={createDeck}>
             <input
-              className="input input-bordered"
+              className="input input-bordered w-full"
               placeholder="Deck title"
               value={title}
               onChange={(e) => setTitle(e.target.value)}
             />
 
             <textarea
-              className="textarea textarea-bordered"
+              className="textarea textarea-bordered w-full"
               placeholder="Description (optional)"
               value={desc}
               onChange={(e) => setDesc(e.target.value)}

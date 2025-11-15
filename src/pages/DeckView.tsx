@@ -156,9 +156,10 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
         <div className="space-y-4">
           {cards.map((card) => (
             <div className="card bg-base-100 shadow" key={card.id}>
-              <div className="card-body grid gap-4">
+              <div className="card-body w-full gap-4">
+                <div className="flex w-full">
                 <textarea
-                  className="textarea textarea-bordered"
+                  className="textarea textarea-bordered w-full"
                   placeholder="Front"
                   value={card.front}
                   onChange={(e) =>
@@ -171,9 +172,9 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
                     )
                   }
                 />
-
+                <div className="divider divider-horizontal"></div>
                 <textarea
-                  className="textarea textarea-bordered"
+                  className="textarea textarea-bordered w-full"
                   placeholder="Back"
                   value={card.back}
                   onChange={(e) =>
@@ -186,8 +187,8 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
                     )
                   }
                 />
-
-                <div className="flex justify-end gap-2">
+                </div>
+                <div className="card-actions justify-end">
                   <button
                     className="btn btn-ghost btn-xs"
                     onClick={() => deleteCard(card.id)}
