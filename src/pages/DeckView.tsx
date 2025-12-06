@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Card, Deck } from "../App";
 import { supabase } from "../lib/supabaseClient";
 import StudyMode from "../components/StudyMode";
@@ -11,6 +11,16 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
   const [error, setError] = useState<string | null>(null);
 
   const [studyMode, setStudyMode] = useState(false);
+
+  const listRef = useRef<HTMLDivElement | null>(null);
+  const bottomRef = useRef<HTMLButtonElement | null>(null); // Ref for the dummy element
+
+
+   useEffect(() => {
+        if (bottomRef.current) {
+          bottomRef.current.scrollIntoView({ behavior: 'smooth' });
+        }
+  }, [cards.length]);
 
   useEffect(() => {
     const load = async () => {
@@ -153,12 +163,14 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
           No cards yet – click &quot;Add card&quot; to create your first one.
         </p>
       ) : (
-        <div className="space-y-4">
-          {cards.map((card) => (
-            <div className="card bg-base-100 shadow" key={card.id}>
+        <div ref={listRef} className="space-y-4">
+          {cards.map((card, idx) => (
+            <div className="card bg-base-100 shadow" key={card.id}
+            > 
               <div className="card-body w-full gap-4">
                 <div className="flex w-full">
                 <textarea
+                  autoFocus={idx=== cards.length - 1 ? true : false}
                   className="textarea textarea-bordered w-full"
                   placeholder="Front"
                   value={card.front}
@@ -211,6 +223,18 @@ function DeckView({ deck, onBack }: { deck: Deck; onBack: () => void }) {
               </div>
             </div>
           ))}
+        <button
+          ref={bottomRef}
+          className={`btn btn-outline btn-sm ${
+            adding ? 'btn-disabled' : ''
+          }`}
+          onClick={addCard}
+        >
+          {adding && (
+            <span className="loading loading-spinner loading-sm mr-1" />
+          )}
+          + Add card
+        </button>
         </div>
       )}
     </div>
