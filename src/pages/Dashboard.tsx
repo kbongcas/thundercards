@@ -2,37 +2,33 @@ import type { Session } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { supabase } from "../lib/supabaseClient";
 import type { Deck } from "../App";
+import { useAuth } from "../context/AuthContext";
 
 type DashboardProps = {
-  session: Session;
   onOpenDeck: (deck: Deck) => void;
 };
 
-function Dashboard({
-  session,
-  onOpenDeck,
-}: DashboardProps) {
+function Dashboard() {
   const [decks, setDecks] = useState<Deck[]>([]);
-  const [title, setTitle] = useState('');
-  const [desc, setDesc] = useState('');
+  const [title, setTitle] = useState("");
+  const [desc, setDesc] = useState("");
   const [creating, setCreating] = useState(false);
   const [loading, setLoading] = useState(true);
-
-  const userId = session.user.id;
+  const { user } = useAuth();
 
   useEffect(() => {
     const load = async () => {
       const { data } = await supabase
-        .from('decks')
-        .select('*')
-        .eq('owner_id', userId)
-        .order('created_at', { ascending: false });
+        .from("decks")
+        .select("*")
+        .eq("owner_id", user?.id)
+        .order("created_at", { ascending: false });
 
       setDecks(data || []);
       setLoading(false);
     };
     load();
-  }, [userId]);
+  }, [user?.id]);
 
   const createDeck = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -41,11 +37,11 @@ function Dashboard({
     setCreating(true);
 
     const { data } = await supabase
-      .from('decks')
+      .from("decks")
       .insert({
         title,
         description: desc || null,
-        owner_id: userId,
+        owner_id: user?.id,
       })
       .select()
       .single();
@@ -54,8 +50,8 @@ function Dashboard({
 
     if (data) {
       setDecks((prev) => [data as Deck, ...prev]);
-      setTitle('');
-      setDesc('');
+      setTitle("");
+      setDesc("");
     }
   };
 
@@ -103,7 +99,7 @@ function Dashboard({
                 )}
                 <button
                   className="btn btn-outline btn-sm mt-3"
-                  onClick={() => onOpenDeck(deck)}
+                  onClick={() => {}}
                 >
                   Open
                 </button>
@@ -115,6 +111,5 @@ function Dashboard({
     </div>
   );
 }
-
 
 export default Dashboard;
